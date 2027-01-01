@@ -4,7 +4,8 @@ import {createHash} from 'node:crypto';
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {extname,resolve} from 'node:path';
-import {defaults} from '../src/geometry/model.ts';
+import {defaults,profiles} from '../src/geometry/model.ts';
+import {catalog} from '../src/geometry/catalog.ts';
 const policy="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 const root=resolve('dist');const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.wasm':'application/wasm'};
 const server=createServer(async (req,res)=>{
@@ -54,7 +55,7 @@ try{
  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await page.waitForTimeout(400);
  assert.notEqual(hash(await page.locator('.viewport canvas').screenshot()),moved,'two finger pinch zooms view');
  await page.getByRole('button',{name:'Каталог всех профилей'}).tap();await page.locator('.pg-dialog[open]').waitFor();
- assert.equal(await page.locator('.pg-card').count(),56);assert.equal(await page.evaluate(()=>document.activeElement?.className),'pg-close');
+ assert(profiles.length>=59&&catalog.length>257);assert.equal(await page.locator('.pg-card').count(),profiles.length);assert.equal(await page.evaluate(()=>document.activeElement?.className),'pg-close');
  await page.getByRole('textbox',{name:'Поиск профилей'}).fill('Т-гайка DIN 508');
  assert.equal(await page.locator('.pg-card').count(),1);await page.locator('.pg-card').tap();await page.locator('footer .valid').waitFor();
  assert.equal(await page.locator('.pg-dialog[open]').count(),0);
@@ -84,5 +85,5 @@ try{
  await page.getByRole('button',{name:'Размеры',exact:true}).tap();const panelL=await page.locator('.properties').boundingBox();assert.ok(panelL.width<844*.65&&panelL.width>340);
  const horizontally=await page.evaluate(()=>{const e=document.querySelector('.scrollpane');return [e.scrollWidth,e.clientWidth]});assert.ok(horizontally[0]<=horizontally[1]+1);
  await page.locator('.mobile-sheet-close').tap();
- assert.equal(errors.length,0,errors.join('\n'));console.log('PASS mobile portrait+landscape, 56 gallery profiles, touch rotate/pinch, import, native JSON+STL export, native back, no horizontal overflow or console errors');
+ assert.equal(errors.length,0,errors.join('\n'));console.log('PASS mobile portrait+landscape, all gallery profiles, touch rotate/pinch, import, native JSON+STL export, native back, no horizontal overflow or console errors');
 }finally{await browser.close();await new Promise(r=>server.close(r))}
