@@ -1,3 +1,9 @@
+import { fastenerReferenceOnly } from "./geometry/extensions/fastener-catalog";
+import {
+  FastenerControls,
+  FastenerIcon,
+  fastenerKind,
+} from "./ui/FastenerControls";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -119,6 +125,9 @@ const shape = (k: number) =>
     "internal-gear",
     "gear-rack",
     "bevel-gear",
+    "machine-screw",
+    "set-screw",
+    "bolt",
   ][k];
 const iconPaths = [
   "M10 6H22V28H10Z M28 6H40V28H28Z",
@@ -353,6 +362,7 @@ function GearIcon({ kind }: { kind: number }) {
   );
 }
 function SectionIcon({ kind }: { kind: number }) {
+  if (fastenerKind(kind)) return <FastenerIcon kind={kind} />;
   if (gearKind(kind)) return <GearIcon kind={kind} />;
   return (
     <svg viewBox="0 0 50 36" width="44" height="32">
@@ -451,6 +461,33 @@ function Field({
   );
 }
 const dimFields: Record<string, [string, number, number, number?]> = {
+  fastenerD: ["Номинальный Ø резьбы", 0.3, 250, 0.1],
+  fastenerL: ["Длина стержня", 0.5, 700, 0.1],
+  fastenerPitch: ["Шаг резьбы", 0.1, 20, 0.01],
+  fastenerDepth: ["Глубина резьбы (0 — авто)", 0, 70, 0.01],
+  fastenerThreadL: ["Резьбовая длина (0 — полностью)", 0, 700, 0.1],
+  fastenerGripD: ["Ø гладкого стержня (0 — авто)", 0, 250, 0.1],
+  fastenerTipLength: ["Длина конца (0 — авто)", 0, 350, 0.1],
+  fastenerTipDiameter: ["Диаметр конца (0 — авто)", 0, 250, 0.1],
+  fastenerTipRecess: ["Глубина чашки (0 — авто)", 0, 350, 0.1],
+  fastenerChamfer: ["Фаска резьбы / стержня", 0, 30, 0.05],
+  fastenerHeadD: ["Размер головки", 0.3, 400, 0.1],
+  fastenerHeadH: ["Высота головки", 0.15, 350, 0.1],
+  fastenerHeadSides: ["Количество граней", 3, 16, 1],
+  fastenerHeadAngle: ["Поворот головки", -360, 360, 1],
+  fastenerHeadFlangeD: ["Диаметр фланца (0 — авто)", 0, 400, 0.1],
+  fastenerHeadFlangeH: ["Толщина фланца (0 — авто)", 0, 350, 0.1],
+  fastenerHeadChamfer: ["Фаска головки", 0, 50, 0.05],
+  fastenerCountersinkAngle: ["Угол потая", 60, 120, 1],
+  fastenerKnurls: ["Количество насечек", 6, 100, 1],
+  fastenerKnurlDepth: ["Глубина насечки (0 — авто)", 0, 25, 0.05],
+  fastenerDriveWidth: ["Размер шлица (0 — авто)", 0, 300, 0.1],
+  fastenerDriveDepth: ["Глубина шлица (0 — авто)", 0, 350, 0.1],
+  fastenerDriveAngle: ["Поворот шлица", -360, 360, 1],
+  fastenerDriveClearance: ["Припуск шлица по стороне", 0, 3, 0.01],
+  fastenerDriveSlotWidth: ["Ширина паза (0 — авто)", 0, 300, 0.1],
+  fastenerDrivePinD: ["Диаметр защитного штифта (0 — нет)", 0, 100, 0.1],
+  fastenerDriveSplines: ["Количество зубцов шлица", 4, 24, 1],
   jawFlatA: ["Размер лыски A", 0.1, 350, 0.1],
   jawKeyWidthA: ["Ширина шпонки A", 0.1, 100, 0.1],
   jawKeyDepthA: ["Глубина шпоночного паза A", 0.1, 100, 0.1],
@@ -1382,6 +1419,7 @@ function GearCalculated({ model }: { model?: Model }) {
 function App() {
   const [profileFilter, PF] = useState("");
   const [gearCatalogModule, GCM] = useState("all");
+  const [fastenerCatalogFilter, FCF] = useState("all");
   const [gallery, G] = useState(false);
   const [p, P] = useState<Params>(() => {
     try {
@@ -1535,11 +1573,13 @@ function App() {
       S(result.error || "Нет модели");
       return;
     }
-    const name = gearKind(p.kind)
-      ? `${shape(p.kind)}-m${p.gearModule.toFixed(5).replace(/\.?0+$/, "")}${p.kind === 54 ? "-L" + p.gearRackLength : "-z" + p.gearTeeth}`
-      : p.kind === 25
-        ? `jaw-coupling-${["assembly", "hub-A", "hub-B", "elastic-spider", "print-layout"][p.couplingSide] || "part"}-${p.od}mm`
-        : `${shape(p.kind)}-${p.kind >= 6 ? p.threadD : p.id}mm`;
+    const name = fastenerKind(p.kind)
+      ? `${shape(p.kind)}-${["M", "W", "Tr"][p.fastenerThreadType] || "D"}${p.fastenerD}x${p.fastenerPitch}-L${p.fastenerL}mm${p.fastenerLeft ? "-LH" : ""}`
+      : gearKind(p.kind)
+        ? `${shape(p.kind)}-m${p.gearModule.toFixed(5).replace(/\.?0+$/, "")}${p.kind === 54 ? "-L" + p.gearRackLength : "-z" + p.gearTeeth}`
+        : p.kind === 25
+          ? `jaw-coupling-${["assembly", "hub-A", "hub-B", "elastic-spider", "print-layout"][p.couplingSide] || "part"}-${p.od}mm`
+          : `${shape(p.kind)}-${p.kind >= 6 ? p.threadD : p.id}mm`;
     try {
       exportLock.current = true;
       BUSY(true);
@@ -1755,12 +1795,17 @@ function App() {
         label={label || l}
         value={Number(p[name])}
         integer={
-          gearKind(p.kind) &&
+          (gearKind(p.kind) &&
+            [
+              "gearTeeth",
+              "gearMateTeeth",
+              "gearSplineCount",
+              "gearScrewCount",
+            ].includes(name)) ||
           [
-            "gearTeeth",
-            "gearMateTeeth",
-            "gearSplineCount",
-            "gearScrewCount",
+            "fastenerHeadSides",
+            "fastenerKnurls",
+            "fastenerDriveSplines",
           ].includes(name)
         }
         min={
@@ -1779,6 +1824,9 @@ function App() {
         step={step}
         unit={
           [
+            "fastenerHeadSides",
+            "fastenerKnurls",
+            "fastenerDriveSplines",
             "gearTeeth",
             "gearMateTeeth",
             "gearSplineCount",
@@ -1812,6 +1860,9 @@ function App() {
                     "gearShaftAngle",
                     "gearBoreAngle",
                     "gearScrewAngle",
+                    "fastenerHeadAngle",
+                    "fastenerDriveAngle",
+                    "fastenerCountersinkAngle",
                   ].includes(name)
                 ? "°"
                 : [
@@ -1921,7 +1972,7 @@ function App() {
           </svg>
           <div>
             {APP}
-            <small>CAD WORKSPACE · 1.3</small>
+            <small>CAD WORKSPACE · 1.4</small>
           </div>
         </div>
         {mobile ? (
@@ -2485,7 +2536,19 @@ function App() {
                   </Fold>
                   <Fold title="Геометрия">
                     <div className="fieldgroup">
-                      {gearKind(p.kind) ? (
+                      {fastenerKind(p.kind) ? (
+                        <FastenerControls
+                          p={p}
+                          f={f}
+                          set={set}
+                          dimensions={model?.dimensions}
+                          openCatalog={() => {
+                            T("library");
+                            Q("");
+                            FCF("all");
+                          }}
+                        />
+                      ) : gearKind(p.kind) ? (
                         <GearControls p={p} f={f} set={set} />
                       ) : p.kind < 8 ? (
                         <>
@@ -2811,6 +2874,8 @@ function App() {
                       onChange={(e) => {
                         P(defaults(+e.target.value));
                         Q("");
+                        FCF("all");
+                        GCM("all");
                       }}
                       aria-label="Категория каталога"
                     >
@@ -2862,16 +2927,53 @@ function App() {
                       </p>
                     </>
                   )}
+                  {fastenerKind(p.kind) && (
+                    <>
+                      <label className="selectlabel">
+                        Система стандарта крепежа
+                      </label>
+                      <select
+                        aria-label="Фильтр стандартов крепежа"
+                        value={fastenerCatalogFilter}
+                        onChange={(e) => FCF(e.target.value)}
+                      >
+                        <option value="all">Все справочники</option>
+                        <option value="gost">ГОСТ / ГОСТ Р</option>
+                        <option value="iso">ISO</option>
+                        <option value="din">DIN</option>
+                        <option value="ansi">ANSI / ASME</option>
+                      </select>
+                      <p className="subtext">
+                        {catalog.filter((x) => x.kind === p.kind).length}{" "}
+                        справочных типоразмеров для выбранного семейства. ГОСТ,
+                        ISO и DIN относятся к исходным размерам; модель шлица и
+                        фасок остаётся геометрическим приближением.
+                      </p>
+                    </>
+                  )}
                   {catalog
                     .filter(
                       (x) =>
                         x.kind === p.kind &&
-                        `${x.source} ${x.name}`
+                        `${x.source} ${x.name}${fastenerKind(p.kind) ? " " + x.note : ""}`
                           .toLowerCase()
-                          .includes(query.toLowerCase()) &&
+                          .replace(/ё/g, "е")
+                          .includes(query.toLowerCase().replace(/ё/g, "е")) &&
                         (!gearKind(p.kind) ||
                           gearCatalogModule === "all" ||
-                          String(x.patch.gearModule) === gearCatalogModule),
+                          String(x.patch.gearModule) === gearCatalogModule) &&
+                        (!fastenerKind(p.kind) ||
+                          fastenerCatalogFilter === "all" ||
+                          ({
+                            gost: /ГОСТ/i,
+                            iso: /ISO|ИСО/i,
+                            din: /DIN|ДИН/i,
+                            ansi: /ANSI|ASME/i,
+                          }[
+                            fastenerCatalogFilter as
+                              "gost" | "iso" | "din" | "ansi"
+                          ]?.test(x.source) ??
+                            true)),
                     )
                     .map((x) => (
                       <button
@@ -2891,6 +2993,41 @@ function App() {
                         <ChevronRight size={17} />
                       </button>
                     ))}
+                  {fastenerKind(p.kind) &&
+                    fastenerReferenceOnly.some((r) =>
+                      `${r.source} ${r.name} ${r.note}`
+                        .toLowerCase()
+                        .includes(query.toLowerCase()),
+                    ) && (
+                      <Fold
+                        title="Справочно: формы без полного набора проверенных размеров"
+                        open={false}
+                      >
+                        <p className="subtext">
+                          Эти источники не являются готовыми типоразмерами. Свои
+                          размеры введите вручную.
+                        </p>
+                        {fastenerReferenceOnly
+                          .filter((r) =>
+                            `${r.source} ${r.name} ${r.note}`
+                              .toLowerCase()
+                              .includes(query.toLowerCase()),
+                          )
+                          .map((r) => (
+                            <article
+                              className="fastener-reference"
+                              key={r.name}
+                            >
+                              <b>{r.name}</b>
+                              <small>{r.source}</small>
+                              <span>{r.note}</span>
+                              <a href={r.url} target="_blank" rel="noreferrer">
+                                Открыть источник <ExternalLink size={12} />
+                              </a>
+                            </article>
+                          ))}
+                      </Fold>
+                    )}
                 </>
               )}
               {(tab === "print" || tab === "params") && (
@@ -3073,7 +3210,7 @@ function App() {
         <span className="muted">{p.ref || "Свободные параметры"}</span>
         <div className="spacer" />
         <span className="desktop-hints">ЛКМ Вращение · ПКМ Панорама · Колесо Масштаб</span>
-        <span className="version">1.3.0</span>
+        <span className="version">1.4.0</span>
       </footer>
       {toast && (
         <div className="toast" role="status">
