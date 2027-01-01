@@ -1,0 +1,4 @@
+import type {Mesh,Params} from '../model.ts';
+/** Each geometry module returns a closed outward-oriented triangle mesh in millimetres. Nominal Z is unrestricted; root recenters XY and floors Z, mirrors, scales by print shrink, validates/wrangles bounds. Profile builders apply p.clearance to holes and p.outerOffset to external diameters themselves. */
+export type ExtensionResult={mesh:Mesh;wall:number;note?:string};
+export type ExtensionParams=Params&{eccentricity:number;splitGap:number;boltDiameter:number;boltSpacing:number;pcd:number;holes:number;splineCount:number;splineWidth:number;splineMajor:number;angle:number;bendRadius:number;branchOD:number;branchID:number;branchLength:number;runLength:number;slotWidth:number;snapTabs:number;snapHeight:number;panelThickness:number;blindDepth:number;maleLength:number;clampLug:number;tapDepth:number};
