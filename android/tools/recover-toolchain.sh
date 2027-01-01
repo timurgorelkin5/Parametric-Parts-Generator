@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reconstruct the verified PPG 1.2 Android CLI build toolchain; Linux x86_64.
+# Reconstruct the verified PPG 1.3 Android CLI build toolchain; Linux x86_64.
 set -euo pipefail
 ROOT=${1:-$(cd "$(dirname "$0")" && pwd)}
 mkdir -p "$ROOT/downloads" "$ROOT/android-sdk/platforms" "$ROOT/android-sdk/build-tools" "$ROOT/jdk-21"
