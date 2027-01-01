@@ -54,7 +54,7 @@ try{
  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await page.waitForTimeout(400);
  assert.notEqual(hash(await page.locator('.viewport canvas').screenshot()),moved,'two finger pinch zooms view');
  await page.getByRole('button',{name:'Каталог всех профилей'}).tap();await page.locator('.pg-dialog[open]').waitFor();
- assert.equal(await page.locator('.pg-card').count(),50);assert.equal(await page.evaluate(()=>document.activeElement?.className),'pg-close');
+ assert.equal(await page.locator('.pg-card').count(),56);assert.equal(await page.evaluate(()=>document.activeElement?.className),'pg-close');
  await page.getByRole('textbox',{name:'Поиск профилей'}).fill('Т-гайка DIN 508');
  assert.equal(await page.locator('.pg-card').count(),1);await page.locator('.pg-card').tap();await page.locator('footer .valid').waitFor();
  assert.equal(await page.locator('.pg-dialog[open]').count(),0);
@@ -77,11 +77,12 @@ try{
  const stl=await page.evaluate(()=>window.__bridge.records[1]);const binary=Buffer.concat(stl.chunks.map(c=>Buffer.from(c,'base64')));assert.equal(stl.mime,'model/stl');assert.equal(binary.length,stl.size);assert.equal(binary.length,84+50*binary.readUInt32LE(80));
  await page.getByRole('button',{name:'Каталог всех профилей'}).tap();assert.equal(await page.evaluate(()=>window.ppgHandleBack()),true);await page.locator('.pg-dialog[open]').waitFor({state:'detached'});
  await page.getByRole('button',{name:'Меню вида'}).tap();assert.equal(await page.evaluate(()=>window.ppgHandleBack()),true);
+ await page.locator('.dropdown').waitFor({state:'detached'}); await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
  assert.equal(await page.evaluate(()=>window.ppgHandleBack()),false);
  await page.setViewportSize({width:844,height:390});await page.waitForTimeout(600);
  const landscape=await sizes();console.log('landscape canvas',landscape.canvas.width,landscape.canvas.height);assert.equal(landscape.w,844);
  await page.getByRole('button',{name:'Размеры',exact:true}).tap();const panelL=await page.locator('.properties').boundingBox();assert.ok(panelL.width<844*.65&&panelL.width>340);
  const horizontally=await page.evaluate(()=>{const e=document.querySelector('.scrollpane');return [e.scrollWidth,e.clientWidth]});assert.ok(horizontally[0]<=horizontally[1]+1);
  await page.locator('.mobile-sheet-close').tap();
- assert.equal(errors.length,0,errors.join('\n'));console.log('PASS mobile portrait+landscape, 50 gallery profiles, touch rotate/pinch, import, native JSON+STL export, native back, no horizontal overflow or console errors');
+ assert.equal(errors.length,0,errors.join('\n'));console.log('PASS mobile portrait+landscape, 56 gallery profiles, touch rotate/pinch, import, native JSON+STL export, native back, no horizontal overflow or console errors');
 }finally{await browser.close();await new Promise(r=>server.close(r))}
