@@ -2,7 +2,7 @@
 
 **Автономный генератор параметрических 3D-моделей механических деталей для печати.** Выберите форму из библиотеки, введите размеры в миллиметрах, проверьте результат в интерактивном 3D-окне и экспортируйте модель для слайсера. Спроектировать простую деталь можно без освоения полноценной CAD-системы.
 
-[Скачать для Windows →](https://github.com/timurgorelkin5/Parametric-Parts-Generator/releases/latest)
+[Скачать для своей платформы →](https://github.com/timurgorelkin5/Parametric-Parts-Generator/releases/latest)
 
 ## Возможности
 
@@ -52,11 +52,21 @@
 
 ## Установка и запуск
 
-В разделе [Releases](https://github.com/timurgorelkin5/Parametric-Parts-Generator/releases) доступен официальный установщик для Windows x64:
+В разделе [Releases](https://github.com/timurgorelkin5/Parametric-Parts-Generator/releases) доступны следующие варианты версии 1.2.0:
 
 | Файл | Назначение |
 | --- | --- |
-| `Parametric-Parts-Generator-1.2.0-Setup-Windows.exe` | Установщик: запустите файл, выберите папку и завершите установку |
+| [`Parametric-Parts-Generator-1.2.0-Setup-Windows.exe`](https://github.com/timurgorelkin5/Parametric-Parts-Generator/releases/download/v1.2.0/Parametric-Parts-Generator-1.2.0-Setup-Windows.exe) | Windows x64: установщик с выбором папки |
+| [`Parametric-Parts-Generator-1.2.0-Linux-amd64.deb`](https://github.com/timurgorelkin5/Parametric-Parts-Generator/releases/download/v1.2.0/Parametric-Parts-Generator-1.2.0-Linux-amd64.deb) | Linux amd64: нативный пакет для Debian/Ubuntu |
+| [`Parametric-Parts-Generator-1.2.0-Linux-x64.tar.gz`](https://github.com/timurgorelkin5/Parametric-Parts-Generator/releases/download/v1.2.0/Parametric-Parts-Generator-1.2.0-Linux-x64.tar.gz) | Linux x86-64: распакуйте архив полностью, запустите `./parametric-parts-generator` |
+| [`Parametric-Parts-Generator-1.2.0-macOS-Apple-Silicon.zip`](https://github.com/timurgorelkin5/Parametric-Parts-Generator/releases/download/v1.2.0/Parametric-Parts-Generator-1.2.0-macOS-Apple-Silicon.zip) | macOS 13+, Apple Silicon (M1 и новее): ZIP с приложением `.app` |
+| [`Parametric-Parts-Generator-1.2.0-macOS-Intel.zip`](https://github.com/timurgorelkin5/Parametric-Parts-Generator/releases/download/v1.2.0/Parametric-Parts-Generator-1.2.0-macOS-Intel.zip) | macOS 13+, Intel x86-64: ZIP с приложением `.app` |
+| [`Parametric-Parts-Generator-1.2.0-Web.html`](https://github.com/timurgorelkin5/Parametric-Parts-Generator/releases/download/v1.2.0/Parametric-Parts-Generator-1.2.0-Web.html) | Web: скачайте HTML и откройте локально в современном браузере с WebGL; установка и сеть не нужны |
+| [`Parametric-Parts-Generator-1.2.0-MakerWorld.scad`](https://github.com/timurgorelkin5/Parametric-Parts-Generator/releases/download/v1.2.0/Parametric-Parts-Generator-1.2.0-MakerWorld.scad) | OpenSCAD / MakerWorld: отдельный параметрический исходник на 50 форм |
+
+Нативные сборки Linux и macOS, а также HTML используют графический интерфейс и основную библиотеку 1.2.0. Linux проверен в облачной среде Debian 13 (графический smoke-тест); фактическая установка DEB не выполнялась. Сборки macOS с оригинальным Electron 45.8.3, без подписи Apple Developer ID и нотариализации; физический запуск на Mac не проверялся.
+
+**OpenSCAD / MakerWorld** — самостоятельная параметрическая CSG-реализация. Откройте `.scad` в OpenSCAD Customizer и выберите профиль; размеры вводятся в миллиметрах, `-999` возвращает значение к номиналу. Здесь нет графической оболочки приложения, 197 справочных пресетов и автоматического контроля стола. Геометрия некоторых деталей упрощена. Все 50 номинальных профилей проверены локальным рендером OpenSCAD; онлайн-импорт MakerWorld не проверен. [Подробная инструкция и ограничения](docs/SCAD-README.md).
 
 ### Как получить STL
 
@@ -88,7 +98,7 @@ pnpm test
 
 ## Важные ограничения
 
-Программа предназначена для построения геометрических моделей и прототипов. Ссылки на ГОСТ/ISO и каталоги производителей описывают источники справочных размеров; они не означают, что сгенерированная модель соответствует стандарту целиком или прошла сертификацию. Номинальная геометрия может быть упрощена, параметры резьбы, посадки и допуски требуют проверки. Экспорт SCAD содержит сгенерированную сетку и доступные параметры экспорта, а исходные независимые размеры хранятся в JSON.
+Программа предназначена для построения геометрических моделей и прототипов. Ссылки на ГОСТ/ISO и каталоги производителей описывают источники справочных размеров; они не означают, что сгенерированная модель соответствует стандарту целиком или прошла сертификацию. Номинальная геометрия может быть упрощена, параметры резьбы, посадки и допуски требуют проверки. Обычный экспорт SCAD из графического приложения содержит сгенерированную сетку и доступные параметры экспорта, а исходные независимые размеры хранятся в JSON. Отдельная загрузка MakerWorld.scad, напротив, строит тело заново из редактируемых параметров; см. [инструкцию](docs/SCAD-README.md).
 
 Генератор не проверяет пригодность материала, нагрузки, прочность, балансировку, герметичность, электрические свойства и безопасность конкретного изделия. Не используйте непроверенные 3D-печатные детали для тормозных систем, напорных соединений, высоких давлений и температур, газа, вращающихся механизмов под нагрузкой, токоведущих частей и иных ответственных применений. Для них требуются испытания, подтверждённые характеристики и экспертная оценка. Пользователь самостоятельно проверяет фактические размеры, посадку и совместимость.
 
