@@ -1,0 +1,61 @@
+# Android — Parametric Parts Generator 1.2.0
+
+Android-only build of the exact 50-profile, 197-reference generator from desktop main
+`431e84dfeb37c25c231a503edff22339c292a041`. The desktop source is intentionally
+unchanged. The frontend overlay adds portrait/landscape responsive controls, touch
+navigation, full-screen profile gallery, and the scoped Android file bridge.
+
+- Package: `com.parametricpartsgenerator.app`, version 1.2.0, version code 10200.
+- Android 8 (API 26) or newer. A current Android System WebView with WebGL 2 is required.
+- No Internet permission and no broad read/write storage permission. All 3D geometry,
+  UI and WASM are bundled in the APK. External manufacturer links open only on a user tap.
+- Universal CPU support: no APK native ABI binaries; rendering uses the platform's WebView.
+- Import JSON via Android's Storage Access Framework. Export STL, OBJ, SCAD and JSON
+  via the system save-location picker. Export limit 128 MiB, import limit 4 MiB.
+- Calibrated printing, material compatibility and service/load suitability must be checked
+  independently; these user-adjustable 3D models are not certified mechanical parts.
+
+## Source layout
+```
+native/AndroidManifest.xml                 Android application manifest
+native/src/                                Java Activity and scoped transport
+native/res/                                icon and theme resources
+native/tests/                              JVM test for binary export staging
+frontend-overlay/                         Android-only React/TypeScript/CSS changes
+build-android.sh                           CLI APK assembly script
+prepare-frontend.sh                        copy desktop + overlay, compile Vite
+tools/recover-toolchain.sh                 verified official SDK/JDK bootstrap
+```
+
+## Reproducible build (Linux x64)
+Requires pnpm/Node.js, zip, curl, unzip and JDK 21. Android platform API 35,
+Build Tools 35.0.0. The optional helper downloads official Google and
+Eclipse Temurin release archives and verifies their published checksums.
+
+Run from the `android/` directory:
+```sh
+bash tools/recover-toolchain.sh "$PWD/toolchain"
+sh ./prepare-frontend.sh .. "$PWD/build/mobile-frontend"
+```
+
+For a signed build, set environment variables to absolute paths for an authorized
+release keystore and its password file. Do not copy secrets into this repository.
+Pass the original project's authorized signing key for compatible upgrades; a different
+signature cannot update an existing installation of the same application ID.
+
+```sh
+export PPG_DIST="$PWD/build/mobile-frontend/dist"
+export APK_OUT="$PWD/build/Parametric-Parts-Generator-1.2.0-Android.apk"
+# Set PPG_KEYSTORE and PPG_KEYPASS_FILE privately outside the repository.
+sh ./build-android.sh
+```
+
+Native JVM-only test:
+```sh
+mkdir -p /tmp/ppg-test
+javac -d /tmp/ppg-test native/src/com/parametricpartsgenerator/app/ExportTransport.java native/tests/com/parametricpartsgenerator/app/ExportTransportTest.java
+java -cp /tmp/ppg-test com.parametricpartsgenerator.app.ExportTransportTest
+```
+The frontend test `tests/mobile-ui-smoke.mjs` is installed in the composed tree
+and uses Chromium with Playwright, test-only mock AndroidBridge, and the same CSP.
+This release is for sideloading rather than Play Store submission.

@@ -1,0 +1,10 @@
+/build/
+/toolchain/
+/release/
+*.apk
+*.aab
+*.p12
+*.jks
+*.keystore
+*PRIVATE*
+password*.txt
