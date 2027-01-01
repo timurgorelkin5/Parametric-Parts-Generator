@@ -1,0 +1,158 @@
+Unicode True
+!include "MUI2.nsh"
+Name "Parametric Parts Generator"
+OutFile "release/Parametric-Parts-Generator-1.2.0-Setup-Windows.exe"
+InstallDir "$LOCALAPPDATA\Programs\Parametric Parts Generator"
+InstallDirRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\ParametricPartsGenerator" "InstallLocation"
+RequestExecutionLevel user
+SetCompressor zlib
+SetOverwrite on
+Icon "desktop/icon.ico"
+UninstallIcon "desktop/icon.ico"
+VIProductVersion "1.2.0.0"
+VIAddVersionKey "ProductName" "Parametric Parts Generator"
+VIAddVersionKey "FileDescription" "Parametric Parts Generator Setup"
+VIAddVersionKey "FileVersion" "1.2.0"
+VIAddVersionKey "ProductVersion" "1.2.0"
+VIAddVersionKey "LegalCopyright" "Parametric Parts Generator"
+!define MUI_ABORTWARNING
+!insertmacro MUI_PAGE_WELCOME
+!insertmacro MUI_PAGE_DIRECTORY
+!insertmacro MUI_PAGE_INSTFILES
+!insertmacro MUI_PAGE_FINISH
+!insertmacro MUI_UNPAGE_CONFIRM
+!insertmacro MUI_UNPAGE_INSTFILES
+!insertmacro MUI_LANGUAGE "Russian"
+Section "Install"
+SetShellVarContext current
+SetOutPath "$INSTDIR"
+ClearErrors
+File /r "release/Parametric-Parts-Generator-1.2.0/*"
+IfErrors extraction_failed
+ClearErrors
+WriteUninstaller "$INSTDIR\Uninstall.exe"
+IfErrors extraction_failed
+CreateDirectory "$SMPROGRAMS\Parametric Parts Generator"
+CreateShortCut "$SMPROGRAMS\Parametric Parts Generator\Parametric Parts Generator.lnk" "$INSTDIR\Parametric Parts Generator.exe" "" "$INSTDIR\resources\app\icon.ico"
+CreateShortCut "$DESKTOP\Parametric Parts Generator.lnk" "$INSTDIR\Parametric Parts Generator.exe" "" "$INSTDIR\resources\app\icon.ico"
+WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\ParametricPartsGenerator" "DisplayName" "Parametric Parts Generator"
+WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\ParametricPartsGenerator" "DisplayVersion" "1.2.0"
+WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\ParametricPartsGenerator" "UninstallString" '"$INSTDIR\Uninstall.exe"'
+WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\ParametricPartsGenerator" "InstallLocation" "$INSTDIR"
+WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\ParametricPartsGenerator" "DisplayIcon" '"$INSTDIR\Parametric Parts Generator.exe",0'
+WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\ParametricPartsGenerator" "NoModify" 1
+WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\ParametricPartsGenerator" "NoRepair" 1
+Goto install_done
+extraction_failed:
+MessageBox MB_OK|MB_ICONSTOP "Не удалось установить файлы приложения. Проверьте свободное место и разрешения Windows."
+Abort
+install_done:
+SectionEnd
+Section "Uninstall"
+SetShellVarContext current
+; Do not disturb the current registration/shortcuts if a different installation is now registered.
+ReadRegStr $0 HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\ParametricPartsGenerator" "InstallLocation"
+StrCmp $0 "$INSTDIR" 0 skip_registration
+Delete "$DESKTOP\Parametric Parts Generator.lnk"
+Delete "$SMPROGRAMS\Parametric Parts Generator\Parametric Parts Generator.lnk"
+RMDir "$SMPROGRAMS\Parametric Parts Generator"
+DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\ParametricPartsGenerator"
+skip_registration:
+Delete "$INSTDIR\LICENSE"
+Delete "$INSTDIR\LICENSES.chromium.html"
+Delete "$INSTDIR\Parametric Parts Generator.exe"
+Delete "$INSTDIR\README.md"
+Delete "$INSTDIR\chrome_100_percent.pak"
+Delete "$INSTDIR\chrome_200_percent.pak"
+Delete "$INSTDIR\d3dcompiler_47.dll"
+Delete "$INSTDIR\dxcompiler.dll"
+Delete "$INSTDIR\electron_wer.dll"
+Delete "$INSTDIR\ffmpeg.dll"
+Delete "$INSTDIR\icudtl.dat"
+Delete "$INSTDIR\locales\af.pak"
+Delete "$INSTDIR\locales\am.pak"
+Delete "$INSTDIR\locales\ar.pak"
+Delete "$INSTDIR\locales\bg.pak"
+Delete "$INSTDIR\locales\bn.pak"
+Delete "$INSTDIR\locales\ca.pak"
+Delete "$INSTDIR\locales\cs.pak"
+Delete "$INSTDIR\locales\da.pak"
+Delete "$INSTDIR\locales\de.pak"
+Delete "$INSTDIR\locales\el.pak"
+Delete "$INSTDIR\locales\en-GB.pak"
+Delete "$INSTDIR\locales\en-US.pak"
+Delete "$INSTDIR\locales\es-419.pak"
+Delete "$INSTDIR\locales\es.pak"
+Delete "$INSTDIR\locales\et.pak"
+Delete "$INSTDIR\locales\fa.pak"
+Delete "$INSTDIR\locales\fi.pak"
+Delete "$INSTDIR\locales\fil.pak"
+Delete "$INSTDIR\locales\fr.pak"
+Delete "$INSTDIR\locales\gu.pak"
+Delete "$INSTDIR\locales\he.pak"
+Delete "$INSTDIR\locales\hi.pak"
+Delete "$INSTDIR\locales\hr.pak"
+Delete "$INSTDIR\locales\hu.pak"
+Delete "$INSTDIR\locales\id.pak"
+Delete "$INSTDIR\locales\it.pak"
+Delete "$INSTDIR\locales\ja.pak"
+Delete "$INSTDIR\locales\kn.pak"
+Delete "$INSTDIR\locales\ko.pak"
+Delete "$INSTDIR\locales\lt.pak"
+Delete "$INSTDIR\locales\lv.pak"
+Delete "$INSTDIR\locales\ml.pak"
+Delete "$INSTDIR\locales\mr.pak"
+Delete "$INSTDIR\locales\ms.pak"
+Delete "$INSTDIR\locales\nb.pak"
+Delete "$INSTDIR\locales\nl.pak"
+Delete "$INSTDIR\locales\pl.pak"
+Delete "$INSTDIR\locales\pt-BR.pak"
+Delete "$INSTDIR\locales\pt-PT.pak"
+Delete "$INSTDIR\locales\ro.pak"
+Delete "$INSTDIR\locales\ru.pak"
+Delete "$INSTDIR\locales\sk.pak"
+Delete "$INSTDIR\locales\sl.pak"
+Delete "$INSTDIR\locales\sr.pak"
+Delete "$INSTDIR\locales\sv.pak"
+Delete "$INSTDIR\locales\sw.pak"
+Delete "$INSTDIR\locales\ta.pak"
+Delete "$INSTDIR\locales\te.pak"
+Delete "$INSTDIR\locales\th.pak"
+Delete "$INSTDIR\locales\tr.pak"
+Delete "$INSTDIR\locales\uk.pak"
+Delete "$INSTDIR\locales\ur.pak"
+Delete "$INSTDIR\locales\vi.pak"
+Delete "$INSTDIR\locales\zh-CN.pak"
+Delete "$INSTDIR\locales\zh-TW.pak"
+Delete "$INSTDIR\resources\app\dist\assets\__vite-browser-external-BIHI7g3E.js"
+Delete "$INSTDIR\resources\app\dist\assets\index--n2yzn79.css"
+Delete "$INSTDIR\resources\app\dist\assets\index-Mw2myGIU.js"
+Delete "$INSTDIR\resources\app\dist\assets\manifold-BjgfFrW-.wasm"
+Delete "$INSTDIR\resources\app\dist\assets\manifold-S08lsLYv.js"
+Delete "$INSTDIR\resources\app\dist\index.html"
+Delete "$INSTDIR\resources\app\icon.ico"
+Delete "$INSTDIR\resources\app\icon.png"
+Delete "$INSTDIR\resources\app\licenses\lucide-react.txt"
+Delete "$INSTDIR\resources\app\licenses\manifold-3d.txt"
+Delete "$INSTDIR\resources\app\licenses\react-dom.txt"
+Delete "$INSTDIR\resources\app\licenses\react.txt"
+Delete "$INSTDIR\resources\app\licenses\three.txt"
+Delete "$INSTDIR\resources\app\main.cjs"
+Delete "$INSTDIR\resources\app\package.json"
+Delete "$INSTDIR\resources\default_app.asar"
+Delete "$INSTDIR\resources.pak"
+Delete "$INSTDIR\snapshot_blob.bin"
+Delete "$INSTDIR\v8_context_snapshot.bin"
+Delete "$INSTDIR\version"
+Delete "$INSTDIR\vk_swiftshader.dll"
+Delete "$INSTDIR\vk_swiftshader_icd.json"
+Delete "$INSTDIR\vulkan-1.dll"
+RMDir "$INSTDIR\resources\app\dist\assets"
+RMDir "$INSTDIR\resources\app\dist"
+RMDir "$INSTDIR\resources\app\licenses"
+RMDir "$INSTDIR\resources\app"
+RMDir "$INSTDIR\locales"
+RMDir "$INSTDIR\resources"
+Delete "$INSTDIR\Uninstall.exe"
+RMDir "$INSTDIR"
+SectionEnd
