@@ -1,0 +1,7 @@
+{
+  "name": "parametric-parts-generator",
+  "productName": "Parametric Parts Generator",
+  "version": "1.2.0",
+  "main": "main.cjs",
+  "private": true
+}
