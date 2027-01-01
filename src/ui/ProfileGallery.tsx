@@ -23,6 +23,7 @@ const families = [
   { name: 'Рукоятки и опоры', ids: [36, 40, 42, 45, 48] },
   { name: 'Передача движения', ids: [25, 46, 47] },
   { name: 'Шестерни и рейки', ids: [50, 51, 52, 53, 54, 55] },
+  { name: 'Винты и болты', ids: [56, 57, 58] },
 ];
 const OTHER = 'Другие профили';
 function normalized(value: string) {
