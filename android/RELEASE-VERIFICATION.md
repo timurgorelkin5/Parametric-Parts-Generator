@@ -1,14 +1,10 @@
-# Android 1.2.0 verification
-- APK SHA-256: a7207d10a89d06aa00e2f17564af180c46d2186d4193c7d98aa0675731ab3a16
-- APK size: 992564 bytes.
-- Public release signing certificate SHA-256: 503d78df1fc9955e2c2987ded2387c23955ca89a25c028ad0a5eae3c8ce2bfe9
-- Official SDK API 35/build tools 35.0.0, official verified Temurin JDK 21.
-- APK Signature Scheme v2/v3 and zip alignment verified. No debug flag,
-  storage or Internet permissions. Bundled mobile assets all SHA-compared.
-- Original geometry and renderer tree matches desktop main byte-for-byte; 50 profiles,
-  197 presets. Exact CSP-tested mobile UI, Chromium portrait/landscape and touch gestures:
-  one-finger orbit; two-finger pinch; search and full-screen catalog; independent hub
-  adjustment; JSON import/export and STL export through a mock bridge. Real Java chunk
-  staging tested with binary data and limits; native bridge compiles with Android SDK.
-- No physical Android device or Android emulator was available in the cloud. Native
-  device startup and actual OEM Storage Access Framework picker have not been tested.
+# Android 1.3.0 verification
+- APK SHA-256: b4a4637b86276c3957cf81fa79f2d708ae818f4f55ec3055a704a2b23b4f2c99
+- APK size: 1017140 bytes.
+- Public release signing certificate SHA-256: 503d78df1fc9955e2c2987ded2387c23955ca89a25c028ad0a5eae3c8ce2bfe9 (same as 1.2.0; package `com.parametricpartsgenerator.app`, version code 10300, min API 26, target API 34).
+- Official verified Android SDK API 35/build tools 35.0.0, Temurin JDK 21. Android signatures v2/v3 and ZIP alignment verified. No debug flag, storage or Internet permissions. ZIP CRC and all six bundled frontend files checked against the exact compiled assets.
+- Production desktop source ZIP SHA-256: `68b4d4bf75d07a5b76ac559ba962330b85c03708b9a8b2041a73753082f99251`. All 29 geometry and two viewer source files byte-identical to it. Mobile overlay preserves all 56 profiles and 257 presets, including six gear/rack families; no duplicated private or modified geometry.
+- The fully tested candidate was rebuilt from the approved production source with the remaining TEST header removed. Native payload bytes and all non-label renderer bytes are identical to the tested candidate; only the literal header and content-hashed JS filename reference changed. The previous footer already showed 1.3.0.
+- Mobile portrait 390×844, landscape 844×390, actual Chromium WebGL rendering, one-finger orbit, two-finger pinch, 56-profile fullscreen gallery/search, system-Back handling, no panel horizontal overflow. Native JSON import/export and STL chunk transport tested through a mock bridge; exact CSP and no JavaScript/network errors.
+- Gear-specific tests: binary STL exports for all six new families, eight shaft-hole shapes, keyway, outside diameter/module/tooth synchronization, actual threaded and smooth radial fixation parameters including two holes and 35° orientation, exact SHA-identical STL after saved JSON import; signed helix angle and filtered gear catalogue. Native Java staging tests: all four formats, filename/path, limit, token/base64, overflow and early finish guards and cleanup.
+- The APK contains no signing secrets, native ABI binaries or source maps. Android release signing backup is intentionally kept outside the repository. No physical device or Android emulator was available in the cloud. Native device startup, actual OEM Storage Access Framework picker and on-device performance have not been tested.
