@@ -1,0 +1,149 @@
+/* Native Android / touch preview only. The existing desktop stylesheet
+   remains intact; every rule is scoped to the mobile root. */
+.mobile-app{min-width:0;width:100%;height:100%;height:100dvh;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);font-size:14px;-webkit-tap-highlight-color:transparent;--touch:44px}
+.mobile-app button{min-width:var(--touch);min-height:var(--touch);touch-action:manipulation}
+.mobile-app input,.mobile-app select{font-size:16px}
+.mobile-app select{min-height:44px;max-width:100%;touch-action:manipulation}
+.mobile-app .appbar{height:56px;gap:6px;padding:3px 8px;min-width:0}
+.mobile-app .brand{min-width:0;flex:1;gap:7px;line-height:1.13;font-size:12px}
+.mobile-app .brand>svg{width:30px;height:30px;flex:none}
+.mobile-app .brand>div{min-width:0;white-space:normal;overflow-wrap:anywhere;letter-spacing:0}
+.mobile-app .brand small{font-size:8px;letter-spacing:.7px;margin-top:3px}
+.mobile-app .mobile-top-actions{display:flex;align-items:center;gap:3px;flex:none}
+.mobile-app .mobile-top-actions button{width:44px;padding:4px}
+.mobile-app .mobile-top-actions .orange{width:auto;min-width:66px;gap:5px;font-size:13px;border-radius:6px;padding:4px 8px}
+.mobile-app .workspace{min-height:0;min-width:0;gap:0;overflow:hidden}
+.mobile-app .toolrail{width:48px;min-width:48px;overflow-y:auto;overflow-x:hidden;padding:3px 2px 6px;gap:3px;overscroll-behavior:contain}
+.mobile-app .toolrail button{width:44px;height:44px;padding:7px;flex:none}
+.mobile-app .toolrail svg{width:21px;height:21px}
+.mobile-app .toolrail hr{flex:none}
+.mobile-app .railgroup{gap:3px}
+.mobile-app .viewarea{min-width:0;min-height:0}
+.mobile-app .viewheader{height:48px;gap:4px;padding:1px 5px}
+.mobile-app .viewheader>span{font-size:12px;gap:4px}
+.mobile-app .viewheader .muted{display:none}
+.mobile-app .viewheader select{max-width:min(43%,170px);font-size:12px;padding:4px}
+.mobile-app .viewheader button{width:44px;flex:none;padding:4px}
+.mobile-app .canvaswrap{min-height:0}
+.mobile-app .viewport,.mobile-app .viewport canvas{touch-action:none;overscroll-behavior:none}
+.mobile-app .viewmodes{top:3px;left:4px;right:4px;transform:none;padding:1px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;max-width:560px}
+.mobile-app .viewmodes button{min-width:0;min-height:44px;font-size:10px;padding:2px;white-space:normal;overflow-wrap:anywhere}
+.mobile-app .viewlabel{top:55px;left:10px;max-width:calc(100% - 86px);font-size:13px;overflow-wrap:anywhere}
+.mobile-app .viewlabel b{font-weight:600}
+.mobile-app .gizmo{top:59px;right:5px;width:62px;height:62px}
+.mobile-app .navtools{top:128px;right:8px;gap:5px}
+.mobile-app .navtools button{width:44px;height:44px}
+.mobile-app .navtools svg{width:20px;height:20px}
+.mobile-app .viewstats{left:10px;bottom:8px;font-size:10px;gap:2px;text-shadow:0 1px 5px #0006}
+.mobile-app .modelstrip{height:auto;min-height:58px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:5px 7px}
+.mobile-app .modelstrip>div{padding-left:6px}
+.mobile-app .modelstrip small{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mobile-app .modelstrip strong{font-size:12px;padding-top:1px}
+.mobile-app .mobile-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--panel);border-top:1px solid var(--line);flex:none;padding:3px 4px;gap:2px}
+.mobile-app .mobile-nav button{min-width:0;height:54px;padding:4px 2px;display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--sub)}
+.mobile-app .mobile-nav button.on{color:var(--acc)}
+.mobile-app footer{height:25px;padding:0 8px;gap:6px;font-size:10px}
+.mobile-app footer .muted,.mobile-app .desktop-hints{display:none}
+.mobile-app .toast{position:fixed;bottom:calc(90px + env(safe-area-inset-bottom));max-width:calc(100% - 24px);z-index:60;font-size:13px}
+.mobile-app .dropdown{position:absolute;top:calc(56px + env(safe-area-inset-top));left:auto!important;right:calc(6px + env(safe-area-inset-right));z-index:41;max-width:calc(100vw - 12px);width:min(300px,calc(100vw - 20px));max-height:calc(100dvh - 65px);overflow:auto;padding:6px}
+.mobile-app .dropdown button{font-size:15px;min-height:44px}
+.mobile-app .dismiss{z-index:40}
+.mobile-app .properties{position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);width:auto;max-width:100%;z-index:30;min-width:0;max-height:100%;background:var(--panel);box-shadow:0 0 0 1px var(--line),0 0 40px #0007}
+.mobile-app .mobile-sheet-head{min-height:60px;display:flex;align-items:center;gap:7px;padding:7px 10px;border-bottom:1px solid var(--line);background:var(--panel2);flex:none}
+.mobile-app .mobile-sheet-head>div{flex:1;min-width:0}
+.mobile-app .mobile-sheet-head small,.mobile-app .mobile-sheet-head strong{display:block}
+.mobile-app .mobile-sheet-head small{color:var(--acc);font-size:10px;letter-spacing:1.3px}
+.mobile-app .mobile-sheet-head strong{font-size:18px;font-weight:650;margin-top:3px;line-height:1.1}
+.mobile-app .mobile-sheet-close{border:1px solid var(--line);background:var(--input);min-width:68px;font-weight:650}
+.mobile-app .outliner{display:none}
+.mobile-app .propbar{height:56px;padding:3px 6px;justify-content:space-between;gap:3px}
+.mobile-app .propbar button{width:auto;min-width:44px;height:44px;flex:1}
+.mobile-app .propbar strong{display:none}
+.mobile-app .scrollpane{min-width:0;padding:9px;overscroll-behavior:contain;touch-action:pan-y}
+.mobile-app .fold{margin-bottom:10px}
+.mobile-app .fold summary{min-height:44px;padding:10px 9px;font-size:14px}
+.mobile-app .fold-body{padding:10px}
+.mobile-app .profilegrid{grid-template-columns:repeat(3,minmax(0,1fr));max-height:none;overflow:visible}
+.mobile-app .profilegrid .profile{height:88px;padding:5px 3px}
+.mobile-app .profilegrid .profile span{font-size:11px}
+.mobile-app .widebtn{font-size:14px;min-height:44px;white-space:normal}
+.mobile-app .field{grid-template-columns:1fr;gap:4px;padding:6px 0 8px}
+.mobile-app .field label{font-size:14px;line-height:1.3}
+.mobile-app .valuebox{height:46px;width:100%;min-width:0}
+.mobile-app .valuebox input{font-size:17px;text-align:center;padding:5px}
+.mobile-app .valuebox button{width:46px;min-width:44px;height:44px;font-size:20px;background:var(--panel2);flex:none}
+.mobile-app .valuebox span{font-size:12px;padding:0 4px}
+.mobile-app .range{grid-column:1/-1;height:44px;margin:0;touch-action:pan-y}
+.mobile-app .check{min-height:44px;padding:7px 0;font-size:14px;gap:10px}
+.mobile-app .check input{width:23px;height:23px;flex:none}
+.mobile-app .selectlabel{font-size:14px;line-height:1.4;padding-top:7px}
+.mobile-app .fold select,.mobile-app .cataloghead select{font-size:16px;min-height:44px;padding:6px}
+.mobile-app .duo label{font-size:14px;overflow-wrap:anywhere}
+.mobile-app .duo select{min-width:104px;width:auto;max-width:55%}
+.mobile-app .duo input[type=color]{height:44px}
+.mobile-app .searchbox{min-width:0;min-height:48px}
+.mobile-app .searchbox input{font-size:16px;min-width:0}
+.mobile-app .catalogrow{min-height:64px;padding:12px 9px}
+.mobile-app .catalogrow b{font-size:14px}
+.mobile-app .catalogrow small,.mobile-app .catalogrow span,.mobile-app .subtext,.mobile-app .refnote{font-size:12px}
+.mobile-app .fold a{min-height:44px;font-size:13px}
+.mobile-app .cutbar{bottom:3px;left:3px;right:3px;transform:none;display:flex;flex-wrap:wrap;justify-content:center;gap:3px;padding:3px 5px;max-width:420px;white-space:normal;z-index:2}
+.mobile-app .cutbar>svg,.mobile-app .cutbar>span{display:none}
+.mobile-app .cutbar button{min-width:44px;min-height:44px}
+.mobile-app .cutbar input[type=range]{width:75px;height:44px}
+.mobile-app .cutbar .check{font-size:11px;gap:4px}
+.mobile-app .cutbar .check input{height:20px;width:20px}
+.mobile-app .error-overlay{top:48%;max-width:calc(100% - 24px);width:100%;padding:10px 12px}
+.mobile-app .pg-dialog{width:100%;height:100%;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);--pg-pad:12px}
+.mobile-app .pg-head{padding:10px 12px;gap:8px}
+.mobile-app .pg-titles h2{font-size:20px}
+.mobile-app .pg-sign{width:36px;height:36px}
+.mobile-app .pg-close{height:46px;padding:5px}
+.mobile-app .pg-close kbd,.mobile-app .pg-help{display:none}
+.mobile-app .pg-tools{padding:3px 12px 8px;gap:6px;min-width:0}
+.mobile-app .pg-search{height:46px;max-width:none;flex-basis:100%}
+.mobile-app .pg-search input{font-size:16px}
+.mobile-app .pg-search button{min-width:44px;min-height:44px}
+.mobile-app .pg-filters{overflow-x:auto;max-width:100%;flex-wrap:nowrap;overscroll-behavior-x:contain;touch-action:pan-x}
+.mobile-app .pg-chip{min-height:44px;flex:none;font-size:12px}
+.mobile-app .pg-caption{padding:8px 12px 5px}
+.mobile-app .pg-grid{grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:8px}
+.mobile-app .pg-card{min-height:180px;min-width:0}
+.mobile-app .pg-figure{height:74px}
+.mobile-app .pg-scroll{min-width:0;overscroll-behavior:contain;touch-action:pan-y}
+@media (orientation:landscape) and (max-height:600px){
+ .mobile-app .appbar{height:48px}
+ .mobile-app .brand{font-size:13px}
+ .mobile-app .brand small{display:none}
+ .mobile-app .viewheader{height:44px}
+ .mobile-app .viewmodes{left:7px;right:75px;max-width:510px}
+ .mobile-app .viewlabel{top:55px;font-size:12px}
+ .mobile-app .gizmo{top:4px}
+ .mobile-app .navtools{top:auto;bottom:5px;right:7px;flex-direction:row;gap:4px}
+ .mobile-app .modelstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-height:36px;padding:3px 6px}
+ .mobile-app .modelstrip strong{font-size:12px}
+ .mobile-app .mobile-nav{padding:1px 3px}
+ .mobile-app .mobile-nav button{height:46px;flex-direction:row;gap:5px;font-size:12px}
+ .mobile-app footer{height:22px}
+ .mobile-app .dropdown{top:calc(48px + env(safe-area-inset-top))}
+ .mobile-app .properties{left:auto;width:min(470px,57vw);box-shadow:-10px 0 25px #0009}
+ .mobile-app .mobile-sheet-head{min-height:48px;padding:3px 8px}
+ .mobile-app .mobile-sheet-head small{display:none}
+ .mobile-app .propbar{height:49px}
+ .mobile-app .pg-head{padding:5px 12px}
+ .mobile-app .pg-kicker{display:none}
+ .mobile-app .pg-tools{flex-wrap:nowrap;gap:8px}
+ .mobile-app .pg-search{min-width:150px;flex-basis:34%}
+ .mobile-app .pg-filters{min-width:0;flex:1}
+ .mobile-app .pg-figure{height:58px}
+ .mobile-app .pg-card{min-height:160px}
+ .mobile-app .cutbar{max-width:350px}
+ .mobile-app .viewstats{bottom:4px}
+}
+@media(max-width:350px){
+ .mobile-app .brand small{display:none}
+ .mobile-app .brand>svg{width:24px;height:24px}
+ .mobile-app .appbar{gap:3px;padding:2px 5px}
+ .mobile-app .viewheader>span>svg{display:none}
+ .mobile-app .viewmodes button{font-size:9px}
+}
