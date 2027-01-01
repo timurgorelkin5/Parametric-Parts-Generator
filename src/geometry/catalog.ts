@@ -1,3 +1,4 @@
+import {fastenerCatalog} from './extensions/fastener-catalog.ts';
 import {gearPresets} from './extensions/gear-catalog.ts';
 import {defaults,synchronizeGear,type Params} from './model.ts';
 export const METRIC=[ [2,.4],[2.5,.45],[3,.5],[4,.7],[5,.8],[6,1],[8,1.25],[10,1.5],[12,1.75],[14,2],[16,2],[18,2.5],[20,2.5],[22,2.5],[24,3],[27,3],[30,3.5],[33,3.5],[36,4],[39,4],[42,4.5],[48,5],[56,5.5],[64,6] ].map(([d,p])=>({name:`M${d} × ${p}`,d,p,form:0}));
@@ -69,3 +70,6 @@ catalog.push(preset(49,'GN4490 · L50 / M4','Ganter GN 4490','https://www.ganter
 
 // Source-linked nominal gear rows; manual editing remains possible.
 for(const r of gearPresets)catalog.push(preset(r.kind,r.name,r.source,r.url,r.params as Partial<Params>,r.note));
+
+// Real fastener reference rows; editable nominal models.
+catalog.push(...fastenerCatalog);
