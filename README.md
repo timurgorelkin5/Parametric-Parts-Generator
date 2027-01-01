@@ -62,9 +62,12 @@
 | [`Parametric-Parts-Generator-1.2.0-macOS-Apple-Silicon.zip`](https://github.com/timurgorelkin5/Parametric-Parts-Generator/releases/download/v1.2.0/Parametric-Parts-Generator-1.2.0-macOS-Apple-Silicon.zip) | macOS 13+, Apple Silicon (M1 и новее): ZIP с приложением `.app` |
 | [`Parametric-Parts-Generator-1.2.0-macOS-Intel.zip`](https://github.com/timurgorelkin5/Parametric-Parts-Generator/releases/download/v1.2.0/Parametric-Parts-Generator-1.2.0-macOS-Intel.zip) | macOS 13+, Intel x86-64: ZIP с приложением `.app` |
 | [`Parametric-Parts-Generator-1.2.0-Web.html`](https://github.com/timurgorelkin5/Parametric-Parts-Generator/releases/download/v1.2.0/Parametric-Parts-Generator-1.2.0-Web.html) | Web: скачайте HTML и откройте локально в современном браузере с WebGL; установка и сеть не нужны |
+| [`Parametric-Parts-Generator-1.2.0-Android.apk`](https://github.com/timurgorelkin5/Parametric-Parts-Generator/releases/download/v1.2.0/Parametric-Parts-Generator-1.2.0-Android.apk) | Android 8.0+: подписанный APK, сенсорный интерфейс; актуальный Android System WebView с WebGL 2 |
 | [`Parametric-Parts-Generator-1.2.0-MakerWorld.scad`](https://github.com/timurgorelkin5/Parametric-Parts-Generator/releases/download/v1.2.0/Parametric-Parts-Generator-1.2.0-MakerWorld.scad) | OpenSCAD / MakerWorld: отдельный параметрический исходник на 50 форм |
 
 Нативные сборки Linux и macOS, а также HTML используют графический интерфейс и основную библиотеку 1.2.0. Linux проверен в облачной среде Debian 13 (графический smoke-тест); фактическая установка DEB не выполнялась. Сборки macOS с оригинальным Electron 45.8.3, без подписи Apple Developer ID и нотариализации; физический запуск на Mac не проверялся.
+
+**Android** — автономная мобильная сборка с полным каталогом 50 профилей и 197 пресетов, сенсорным управлением, импортом JSON и системным сохранением STL/OBJ/SCAD/JSON. APK подписан и проверен инструментами Android SDK, интерфейс проверен в Chromium в мобильных размерах. Физический запуск на Android-устройстве и эмуляторе не проводился. [Исходники и инструкция по сборке Android](android/README.md).
 
 **OpenSCAD / MakerWorld** — самостоятельная параметрическая CSG-реализация. Откройте `.scad` в OpenSCAD Customizer и выберите профиль; размеры вводятся в миллиметрах, `-999` возвращает значение к номиналу. Здесь нет графической оболочки приложения, 197 справочных пресетов и автоматического контроля стола. Геометрия некоторых деталей упрощена. Все 50 номинальных профилей проверены локальным рендером OpenSCAD; онлайн-импорт MakerWorld не проверен. [Подробная инструкция и ограничения](docs/SCAD-README.md).
 
@@ -94,6 +97,7 @@ pnpm test
 - `src/viewer/` — визуализация, камера и стол принтера;
 - `src/ui/` — компоненты интерфейса;
 - `desktop/` — оболочка и упаковка для Windows;
+- `android/` — независимая Android-оболочка и адаптация интерфейса;
 - `tests/` — автоматизированные тесты.
 
 ## Важные ограничения
