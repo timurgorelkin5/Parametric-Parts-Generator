@@ -1,11 +1,11 @@
-# Android — Parametric Parts Generator 1.3.0
+# Android — Parametric Parts Generator 1.4.0
 
-Android-only build of the exact 56-profile, 257-reference generator from the production desktop 1.3.0 source
-(snapshot SHA-256 `68b4d4bf75d07a5b76ac559ba962330b85c03708b9a8b2041a73753082f99251`). The desktop source is intentionally
+Android-only build of the exact 59-profile, 383-modelable-reference generator from the production desktop 1.4.0 source
+(snapshot SHA-256 `05ba35389163465ac3c1cf1f20082f11fbca24750a98c14c4a4b5618c4a4db3e`). The desktop source is intentionally
 unchanged. The frontend overlay adds portrait/landscape responsive controls, touch
-navigation, full-screen profile gallery, and the scoped Android file bridge. The six gear/rack families carry the identical desktop geometry, eight shaft opening shapes for the external gear families, mounting-screw controls, and gear reference catalogue.
+navigation, full-screen profile gallery, and the scoped Android file bridge. The six gear/rack families carry the identical desktop geometry, eight shaft opening shapes for the external gear families, mounting-screw controls, and gear reference catalogue. Three fastener families (machine screw, headless set screw and bolt) use the identical desktop geometry, 14 visual head choices, 12 drive choices, six tip forms, 60°/55°/30° thread forms, and 126 additional real dimensional catalogue references. The 14 reference-only rows remain documented, not modelable presets.
 
-- Package: `com.parametricpartsgenerator.app`, version 1.3.0, version code 10300.
+- Package: `com.parametricpartsgenerator.app`, version 1.4.0, version code 10400.
 - Android 8 (API 26) or newer. A current Android System WebView with WebGL 2 is required.
 - No Internet permission and no broad read/write storage permission. All 3D geometry,
   UI and WASM are bundled in the APK. External manufacturer links open only on a user tap.
@@ -45,7 +45,7 @@ signature cannot update an existing installation of the same application ID.
 
 ```sh
 export PPG_DIST="$PWD/build/mobile-frontend/dist"
-export APK_OUT="$PWD/build/Parametric-Parts-Generator-1.3.0-Android.apk"
+export APK_OUT="$PWD/build/Parametric-Parts-Generator-1.4.0-Android.apk"
 # Set PPG_KEYSTORE and PPG_KEYPASS_FILE privately outside the repository.
 sh ./build-android.sh
 ```
@@ -56,6 +56,6 @@ mkdir -p /tmp/ppg-test
 javac -d /tmp/ppg-test native/src/com/parametricpartsgenerator/app/ExportTransport.java native/tests/com/parametricpartsgenerator/app/ExportTransportTest.java
 java -cp /tmp/ppg-test com.parametricpartsgenerator.app.ExportTransportTest
 ```
-The frontend test `tests/mobile-ui-smoke.mjs` is installed in the composed tree
-and uses Chromium with Playwright, test-only mock AndroidBridge, and the same CSP.
+The frontend tests `tests/mobile-ui-smoke.mjs`, `tests/mobile-gears-smoke.mjs`, and `tests/mobile-fasteners-smoke.mjs` are installed in the composed tree
+and use Chromium with Playwright, test-only mock AndroidBridge, and the same CSP.
 This release is for sideloading rather than Play Store submission.
